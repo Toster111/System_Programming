@@ -17,7 +17,6 @@ section '.text' executable
 
 _start:
   pop rcx
-  cmp rcx, 3
   jl exit
 
   call input
