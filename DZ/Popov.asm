@@ -220,6 +220,34 @@ random:
 
 	jmp compare_command
 
+number_str: ;; rsi - буффер
+  push rbx
+  push rcx
+  push rdx
+  xor rcx, rcx
+  mov rbx, 10
+  .loop_1:
+    xor rdx, rdx
+    div rbx
+    add rdx, 48
+    push rdx
+    inc rcx
+    cmp rax, 0
+    jne .loop_1
+  xor rdx, rdx
+  .loop_2:
+    pop rax
+    mov byte [rsi+rdx], al
+    inc rdx
+    dec rcx
+    cmp rcx, 0
+  jne .loop_2
+  mov byte [rsi+rdx], 0   
+  pop rdx
+  pop rcx
+  pop rbx
+  ret
+
 ;; --- ПОДСЧЕТ ПРОСТЫХ ЧИСЕЛ ---
 count_prime:
 	xor r12, r12         ; r12 = индекс
